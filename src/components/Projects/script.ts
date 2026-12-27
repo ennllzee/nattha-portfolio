@@ -21,6 +21,8 @@ let highlight = 0;
 let allClosed = false;
 /** The page is moving by itself, so scrolling doesn't open projects until the visitor touches it */
 let isJump = true;
+/** Phones only: scrolling down opens the next project, until the last one has been open */
+let opensOnScroll = true;
 
 const GRADUATION_TAG = `<span class="grad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9.5l11 5.5 11-5.5z" fill="#ffd166"/><path d="M6 13.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-3.5l-6 3z" fill="#ffd166"/></svg>Graduation project</span>`;
 
@@ -63,7 +65,7 @@ function drawProject() {
 
   byId("project-overview").innerHTML = overview.map((item) => `<p>${item}</p>`).join("");
   buttons.innerHTML =
-    (graduation ? "" : "<h3>Highlights</h3>") +
+    (graduation ? "" : "<h3>A closer look</h3>") +
     highlights.map(({ title }) => `<button type="button">${title}</button>`).join("");
   video.style.display = videoLink ? "" : "none";
   if (videoLink) video.href = videoLink;
@@ -87,6 +89,7 @@ function switchTo(index: number) {
   project = index;
   highlight = 0;
   allClosed = false;
+  if (phone.matches && index === projects.length - 1) opensOnScroll = false;
   drawProject();
 }
 
@@ -122,27 +125,18 @@ function openByTap(index: number) {
   );
 }
 
-/** While scrolling: opens the project, and keeps the tab that was reached in its place on screen */
-function openByScroll(index: number, reached: number) {
+/** While scrolling down: opens the project under its tab, which stays in its place on screen */
+function openByScroll(index: number) {
   finishMotion();
-  const top = () => tab(reached).getBoundingClientRect().top;
+  const top = () => tab(index).getBoundingClientRect().top;
   const start = top();
   switchTo(index);
   const height = stage.offsetHeight;
   nudgePage(top() - Math.max(start, 64));
-
-  if (reached === index) {
-    animate(
-      (progress) => setHeight(stage, height * progress),
-      () => clearHeight(stage),
-    );
-  } else if (!prefersCalm) {
-    const hidden = Math.max(0, height - innerHeight);
-    stage.animate([{ clipPath: `inset(${height}px 0 0 0)` }, { clipPath: `inset(${hidden}px 0 0 0)` }], {
-      duration: 640,
-      easing: "cubic-bezier(0.25, 0.6, 0.3, 1)",
-    });
-  }
+  animate(
+    (progress) => setHeight(stage, height * progress),
+    () => clearHeight(stage),
+  );
 }
 
 function close(index: number) {
@@ -231,23 +225,16 @@ let lastScroll = scrollY;
 addEventListener(
   "scroll",
   () => {
-    const moved = scrollY - lastScroll;
+    const isGoingDown = scrollY > lastScroll;
     lastScroll = scrollY;
-    if (!moved || isJump || allClosed || isMoving() || !phone.matches) return;
+    if (!isGoingDown || !opensOnScroll || isJump || allClosed || isMoving() || !phone.matches) return;
+    if (project === projects.length - 1) return;
 
-    if (moved > 0 && project < projects.length - 1) {
-      // Down: the next project opens once its tab reaches the top 20% of the screen
-      const top = tab(project + 1).getBoundingClientRect().top;
-      if (top > innerHeight * 0.2 || top <= -200) return;
-      openByScroll(project + 1, project + 1);
-      lastScroll = scrollY;
-    } else if (moved < 0 && project > 0) {
-      // Up: the previous one opens, showing its end first, once the open tab sinks to the bottom 20%
-      const top = tab(project).getBoundingClientRect().top;
-      if (top < innerHeight * 0.8 || top >= innerHeight + 200) return;
-      openByScroll(project - 1, project);
-      lastScroll = scrollY;
-    }
+    // The next project opens once its tab reaches the top 20% of the screen
+    const top = tab(project + 1).getBoundingClientRect().top;
+    if (top > innerHeight * 0.2 || top <= -200) return;
+    openByScroll(project + 1);
+    lastScroll = scrollY;
   },
   { passive: true },
 );

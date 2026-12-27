@@ -82,13 +82,9 @@
   margin-bottom: 24px;
 }
 
-.steps:has(h3) {
-  justify-content: flex-end;
-}
-
 .steps h3 {
   font-size: 22px;
-  margin-right: auto;
+  margin-right: 12px;
 }
 
 .tabs > button,
@@ -660,10 +656,6 @@
 }
 
 @media (max-width: 760px) {
-  .steps:has(h3) {
-    justify-content: flex-start;
-  }
-
   .steps h3 {
     flex: 0 0 100%;
     margin-bottom: 4px;
