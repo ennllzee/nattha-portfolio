@@ -1,16 +1,23 @@
 ---
-import Education from "../layouts/Contents/Education/Education.astro";
+import CareerPath from "../components/CareerPath/CareerPath.astro";
+import Contact from "../components/Contact/Contact.astro";
+import Hero from "../components/Hero/Hero.astro";
+import NavBar from "../components/NavBar/NavBar.astro";
+import Projects from "../components/Projects/Projects.astro";
+import Strengths from "../components/Strengths/Strengths.astro";
 import Layout from "../layouts/Layout.astro";
-import ThankYou from "../layouts/Contents/ThankYou/ThankYou.astro";
-import Introduction from "../layouts/Contents/Introduction/Introduction.astro";
-import Experience from "../layouts/Contents/Experience/Experience.astro";
-import Navigator from "../layouts/Contents/Navigator/Navigator.astro";
 ---
 
-<Layout title="Nattha — Portfolio">
-  <Navigator />
-  <Introduction />
-  <Experience />
-  <Education />
-  <ThankYou />
+<Layout
+  title="Nattha C. | Software Engineer"
+  description="Nattha is a software engineer with 4+ years of experience, moving toward project and product management. See the projects, the career path and how Nattha works."
+>
+  <NavBar />
+  <main>
+    <Hero />
+    <Projects />
+    <CareerPath />
+    <Strengths />
+  </main>
+  <Contact />
 </Layout>

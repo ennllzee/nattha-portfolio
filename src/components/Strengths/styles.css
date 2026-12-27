@@ -1,0 +1,233 @@
+#bring {
+  background: var(--pink);
+}
+
+#bring .lead {
+  max-width: 36em;
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+.why {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin-top: 36px;
+  container-type: inline-size;
+}
+
+.why li {
+  --ball: var(--navy);
+  --plus: #fff;
+  position: relative;
+  flex: 1 1 0;
+  height: 480px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--c);
+  transition: flex-grow 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.why li.on {
+  flex-grow: 4.2;
+}
+
+.why li:nth-child(1) {
+  --c: #f7a3a0;
+}
+
+.why li:nth-child(2) {
+  --c: var(--sun);
+}
+
+.why li:nth-child(3) {
+  --c: #9cc9e8;
+}
+
+.why li:nth-child(4) {
+  --c: #fff;
+}
+
+.why li:nth-child(5) {
+  --c: var(--blue);
+  --ball: var(--sun);
+  --plus: var(--navy);
+  color: #fff;
+}
+
+.why h3 {
+  font-size: inherit;
+}
+
+.why button {
+  display: block;
+  width: 100%;
+  padding: 26px 14px 0;
+  background: none;
+  text-align: left;
+  font: 700 18px/1.1 Gabarito, sans-serif;
+  transition: font-size 0.4s, padding 0.4s;
+}
+
+.why button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.why .on button {
+  font-size: 36px;
+  padding: 28px 28px 0;
+  cursor: default;
+}
+
+.why button:focus-visible {
+  outline: none;
+}
+
+.why li:has(:focus-visible) {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.why p {
+  position: absolute;
+  left: 28px;
+  top: 88px;
+  width: 41cqw;
+  font-size: 20px;
+  line-height: 1.5;
+  display: none;
+  z-index: 1;
+}
+
+.why .on p {
+  display: block;
+  animation: tell 0.35s 0.2s both;
+}
+
+@keyframes tell {
+  from {
+    opacity: 0;
+  }
+}
+
+.why li::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 26px);
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ball);
+  pointer-events: none;
+  transition: left 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), bottom 0.55s, width 0.55s, height 0.55s;
+}
+
+.why li::before {
+  --mail: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4' width='20' height='16' rx='2'/><path d='m2.500 7 8.500 5.700a1.900 1.900 0 0 0 2 0L21.500 7'/></svg>");
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 13px);
+  bottom: 37px;
+  width: 26px;
+  height: 26px;
+  background: var(--plus);
+  -webkit-mask: var(--mail) center/contain no-repeat;
+  mask: var(--mail) center/contain no-repeat;
+  pointer-events: none;
+  transition: left 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), bottom 0.55s, width 0.55s, height 0.55s;
+}
+
+.why li.on::before {
+  --mail: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.200 8.400c.5.380.8.970.8 1.600v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.600l8-6a2 2 0 0 1 2.400 0z'/><path d='m22 10-8.970 5.700a1.940 1.940 0 0 1-2.060 0L2 10'/></svg>");
+  left: calc(100% - 87px);
+  bottom: 45px;
+  width: 42px;
+  height: 42px;
+}
+
+.why li.on::after {
+  left: calc(100% - 108px);
+  bottom: 24px;
+  width: 84px;
+  height: 84px;
+}
+
+@media (hover: hover) {
+  .why li:not(.on):hover::after {
+    bottom: 36px;
+  }
+
+  .why li:not(.on):hover::before {
+    bottom: 49px;
+  }
+}
+
+@media (max-width: 900px) {
+  .why {
+    flex-direction: column;
+  }
+
+  .why li,
+  .why li.on {
+    flex: none;
+    height: auto;
+    border-radius: 22px;
+  }
+
+  .why button,
+  .why .on button {
+    min-height: 68px;
+    padding: 0 76px 0 20px;
+    font-size: 22px;
+  }
+
+  .why p {
+    position: static;
+    width: auto;
+    padding: 0 76px 22px 20px;
+    font-size: 17px;
+  }
+
+  .why .on p,
+  .why .fold p {
+    display: block;
+    animation: none;
+    overflow: hidden;
+  }
+
+  .why button,
+  .why .on button {
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    overflow-anchor: none;
+  }
+
+  .why li::after,
+  .why li.on::after {
+    left: auto;
+    right: 14px;
+    top: 14px;
+    bottom: auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .why li::before,
+  .why li.on::before {
+    left: auto;
+    right: 23px;
+    top: 23px;
+    bottom: auto;
+    width: 22px;
+    height: 22px;
+  }
+}

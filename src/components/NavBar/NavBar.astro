@@ -1,0 +1,16 @@
+---
+import "./styles.css";
+
+// Phones only have room for the links marked onPhone
+const links = [
+  { label: "Work", href: "#work", onPhone: true },
+  { label: "Path", href: "#path" },
+  { label: "What I bring", href: "#bring" },
+  { label: "Contact", href: "#contact", onPhone: true },
+];
+---
+
+<nav aria-label="Main">
+  <b>Nattha C.</b>
+  {links.map(({ label, href, onPhone }) => <a href={href} class:list={{ "on-phone": onPhone }}>{label}</a>)}
+</nav>

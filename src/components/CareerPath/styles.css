@@ -1,0 +1,116 @@
+#path {
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+}
+
+#path h2 {
+  max-width: 14em;
+}
+
+.road {
+  list-style: none;
+  position: relative;
+  margin-top: 56px;
+  display: grid;
+  gap: 44px;
+}
+
+.road::before,
+.road i {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  top: 0;
+  border-radius: 9px;
+}
+
+.road::before {
+  bottom: 0;
+  background: #ffffff40;
+}
+
+.road i {
+  height: 100%;
+  background: var(--pink);
+  transform-origin: top;
+  transform: scaleY(var(--p, 1));
+}
+
+.road u {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  background: var(--sun);
+  z-index: 2;
+  background-image: radial-gradient(circle at 50% 22%, var(--coral) 0 6px, transparent 7px);
+  transform: translateY(calc((var(--p, 1) - 1)*var(--h, 0px))) rotate(calc(var(--p, 1)*1400deg));
+  will-change: transform;
+}
+
+.road li {
+  width: calc(50% - 52px);
+  position: relative;
+}
+
+.road li:nth-of-type(odd) {
+  text-align: right;
+}
+
+.road li:nth-of-type(even) {
+  margin-left: auto;
+}
+
+.road b {
+  font: 800 clamp(28px, 4vw, 42px)/1 Gabarito, sans-serif;
+  color: var(--sun);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.road h3 {
+  margin-bottom: 6px;
+}
+
+.focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.focus span {
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--pink);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .road::before,
+  .road i,
+  .road u {
+    left: 20px;
+  }
+
+  .road li,
+  .road li:nth-of-type(n) {
+    width: auto;
+    margin-left: 62px;
+    text-align: left;
+  }
+
+  .focus {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,140 @@
+#top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: min(780px, calc(100vh - 56px));
+  background: var(--pink);
+  position: relative;
+  overflow: hidden;
+}
+
+.say {
+  padding: 56px 5vw 56px max(5vw, calc((100vw - 1180px)/2));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.say h1 {
+  font-size: clamp(36px, 4.6vw, 60px);
+}
+
+.say p {
+  max-width: 34em;
+  font-size: 18px;
+}
+
+.say .hi {
+  font: 700 24px Gabarito, sans-serif;
+}
+
+.say .aim {
+  margin-top: -14px;
+  font-weight: 700;
+}
+
+.go {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sky {
+  overflow: hidden;
+  position: relative;
+  background: #2d78a8;
+}
+
+.sky img {
+  position: absolute;
+  left: 0;
+  top: -8%;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  object-position: 52% 88%;
+  will-change: transform;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 3;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.dot.on {
+  transition: none;
+  cursor: grabbing;
+}
+
+.d1 {
+  width: 120px;
+  height: 120px;
+  background: var(--sun);
+  left: calc(50% - 64px);
+  top: 9%;
+}
+
+.d2 {
+  width: 58px;
+  height: 58px;
+  background: var(--coral);
+  left: calc(50% + 34px);
+  top: 27%;
+}
+
+.d3 {
+  width: 200px;
+  height: 200px;
+  background: var(--blue);
+  left: -90px;
+  bottom: -110px;
+}
+
+@media (max-width: 760px) {
+  #top {
+    display: block;
+    min-height: 0;
+  }
+
+  .say {
+    padding: 44px 16px 40px;
+  }
+
+  .sky {
+    --tall: min(72vw, 380px);
+    height: var(--tall);
+  }
+
+  .sky img {
+    object-position: 50% 88%;
+  }
+
+  .d1 {
+    width: 84px;
+    height: 84px;
+    left: auto;
+    right: 18px;
+    top: auto;
+    bottom: calc(min(72vw, 380px) - 34px);
+  }
+
+  .d2 {
+    width: 42px;
+    height: 42px;
+    left: auto;
+    right: 98px;
+    top: auto;
+    bottom: calc(min(72vw, 380px) - 46px);
+  }
+
+  .d3 {
+    display: none;
+  }
+}
