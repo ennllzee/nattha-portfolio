@@ -1,0 +1,55 @@
+---
+import "./styles.css";
+
+const strengths = [
+  {
+    title: "Empathy",
+    text: "Every project has different users. Designing features and whole projects taught me to ask who they are, what issues they face, why it matters, and which solution to deliver and how.",
+  },
+  {
+    title: "Problem solving",
+    text: "Every problem can be solved, and I truly believe there is never only one solution. So which one should we deliver? I enjoy finding the approach that fits the situation.",
+  },
+  {
+    title: "Learning fast",
+    text: "I start from what I already know. When something is new, I catch the keywords, compare them with what I know, and categorize them so the logic comes together quickly. If I have a question, I ask it right there, while it's fresh.",
+  },
+  {
+    title: "Open mind",
+    text: "I love listening to people. The more I hear, the more experiences and lessons I can learn from, and I can adapt them to both work and life. I listen first and try to see it from their side.",
+  },
+  {
+    title: "Ambition",
+    text: "I'm excited by challenges I haven't met yet, and by how much I can still learn. When something interests me, I don't hesitate to get into it and find out more.",
+  },
+];
+---
+
+<section class="band" id="bring">
+  <div class="in">
+    <h2>What I bring to solving a problem</h2>
+    <p class="lead">
+      On my current project I gather requirements, talk with clients, help set priorities and follow the work through to
+      maintenance. Here's what I bring to that work.
+    </p>
+
+    <ul class="why" id="strengths">
+      {
+        strengths.map(({ title, text }, index) => (
+          <li class:list={{ on: index === 0 }}>
+            <h3>
+              <button type="button" aria-expanded={index === 0 ? "true" : "false"}>
+                {title}
+              </button>
+            </h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import "./script.ts";
+</script>

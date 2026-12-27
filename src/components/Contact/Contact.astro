@@ -1,0 +1,57 @@
+---
+import portrait from "../../assets/portrait.webp";
+import { withBase } from "../../scripts/paths";
+import "./styles.css";
+
+const links = [
+  { label: "nattar_c@hotmail.com", href: "mailto:nattar_c@hotmail.com" },
+  { label: "+66 88 432 4988", href: "tel:+66884324988" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nattha-chaiyarin-419b2837a/", newTab: true },
+  { label: "GitHub", href: "https://github.com/ennllzee", newTab: true },
+];
+---
+
+<footer class="band" id="contact">
+  <div class="in">
+    <div class="c">
+      <h2>Would you like to work together?</h2>
+      <p>I'm open to hearing more from you. Here's where to reach me:</p>
+      <ul>
+        {
+          links.map(({ label, href, newTab }) => (
+            <li>
+              <a href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn alt" href={withBase("nattha-resume.pdf")} target="_blank" rel="noopener">Open my resume</a>
+    </div>
+
+    <div class="me">
+      <img
+        id="portrait"
+        src={portrait.src}
+        width={portrait.width}
+        height={portrait.height}
+        loading="lazy"
+        alt="Nattha smiling, wearing round glasses and a white top"
+      />
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { byId } from "../../scripts/dom";
+  import { prefersCalm } from "../../scripts/motion";
+
+  // The portrait leans toward the pointer
+  if (!prefersCalm) {
+    byId("contact").addEventListener("pointermove", (event) => {
+      const lean = (event.clientX / innerWidth - 0.5) * 7;
+      byId("portrait").style.transform = `rotate(${lean.toFixed(2)}deg)`;
+    });
+  }
+</script>

@@ -1,0 +1,67 @@
+---
+import "./styles.css";
+
+const steps = [
+  { when: "2018", title: "Computer Engineering", text: "Started my degree at Chiang Mai University." },
+  {
+    when: "2021",
+    title: "1st runner-up, HUAWEI CLOUD Developer Contest",
+    text: "Our student team entered Take Care, a platform that pairs patients with hospital guides.",
+  },
+  {
+    when: "2022",
+    title: "Graduated in Computer Engineering",
+    text: "Finished my degree at Chiang Mai University with a GPAX of 3.56.",
+  },
+  {
+    when: "2022",
+    title: "Software Engineer at Mycos Technologies",
+    text: "Full-stack development, UX/UI design, requirements and client communication, across three kinds of projects.",
+  },
+  {
+    when: "2025",
+    title: "Google UX Design Certificate",
+    text: "Formal training for the interaction design work I enjoy.",
+  },
+  {
+    when: "2026",
+    title: "Google Project Management Certificate",
+    text: "Formal training for the planning and coordination side of my work.",
+  },
+];
+
+const focus = ["Solving problems", "User research", "User interaction", "Finding and designing solutions"];
+---
+
+<section class="band" id="path">
+  <div class="in">
+    <h2>How I got here, and what excites me next</h2>
+
+    <ol class="road" id="road">
+      <i aria-hidden="true"></i>
+      <u aria-hidden="true"></u>
+      {
+        steps.map(({ when, title, text }) => (
+          <li>
+            <b>{when}</b>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+      <li>
+        <b>Next</b>
+        <h3>Excited for the next challenge</h3>
+        <p>
+          I do my best work where people, problems and technology meet. I'm ready to take on more of it, and project and
+          product management is the area I'm most looking forward to. This is the work I want to lead with:
+        </p>
+        <p class="focus">{focus.map((item) => <span>{item}</span>)}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  import "./script.ts";
+</script>

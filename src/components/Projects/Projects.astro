@@ -1,0 +1,59 @@
+---
+import { projects } from "./projects";
+import "./styles.css";
+
+// The script reads the projects from this. "<" is escaped so that the text can't end the tag early
+const data = JSON.stringify(projects).replace(/</g, "\\u003c");
+---
+
+<section class="band" id="work">
+  <div class="in">
+    <div class="top">
+      <h2>What I've worked on</h2>
+      <p>Pick a project to see what it's about, then look through the highlights.</p>
+    </div>
+
+    <div class="tabs" id="project-tabs"></div>
+
+    <div class="stage" id="project-stage">
+      <div class="over" id="project-overview"></div>
+      <div class="steps" id="highlight-buttons"></div>
+      <div class="piece" id="highlight">
+        <div>
+          <div id="highlight-frame"></div>
+        </div>
+        <div>
+          <div id="highlight-text"></div>
+          <div class="links">
+            <a class="btn video" id="project-video" href="#work" target="_blank" rel="noopener">Watch the video</a>
+            <button class="btn" id="highlight-next" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      {
+        projects.map(({ name, overview, highlights }) => (
+          <article>
+            <h3>{name}</h3>
+            {overview.map((text) => <p set:html={text} />)}
+            <ul>
+              {highlights.map(({ title, summary }) => (
+                <li>
+                  {title}: {summary}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </noscript>
+  </div>
+</section>
+
+<script type="application/json" id="project-data" is:inline set:html={data} />
+
+<script>
+  import "./script.ts";
+</script>
