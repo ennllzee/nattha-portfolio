@@ -63,7 +63,7 @@ function drawProject() {
 
   byId("project-overview").innerHTML = overview.map((item) => `<p>${item}</p>`).join("");
   buttons.innerHTML =
-    (graduation ? "" : "<h3>Highlights</h3>") +
+    (graduation ? "" : "<h3>A closer look</h3>") +
     highlights.map(({ title }) => `<button type="button">${title}</button>`).join("");
   video.style.display = videoLink ? "" : "none";
   if (videoLink) video.href = videoLink;

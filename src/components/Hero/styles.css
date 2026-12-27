@@ -50,12 +50,14 @@
 
 .sky img {
   position: absolute;
-  left: 0;
-  top: -8%;
-  width: 100%;
-  height: 116%;
+  left: -4%;
+  top: 0;
+  width: 108%;
+  max-width: none;
+  height: 108%; /* the part above 100% is how far the photo can move up */
   object-fit: cover;
-  object-position: 52% 88%;
+  object-position: 52% 100%;
+  transform-origin: 50% 100%;
   will-change: transform;
 }
 
@@ -65,6 +67,7 @@
   z-index: 3;
   touch-action: none;
   cursor: grab;
+  translate: 0 calc(var(--scrolled, 0) * var(--rise, 0px));
   transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
@@ -76,6 +79,7 @@
 .d1 {
   width: 120px;
   height: 120px;
+  --rise: -260px;
   background: var(--sun);
   left: calc(50% - 64px);
   top: 9%;
@@ -84,6 +88,7 @@
 .d2 {
   width: 58px;
   height: 58px;
+  --rise: -480px;
   background: var(--coral);
   left: calc(50% + 34px);
   top: 27%;
@@ -113,10 +118,12 @@
   }
 
   .sky img {
-    object-position: 50% 88%;
+    height: 130%;
+    object-position: 50% 92%;
   }
 
   .d1 {
+    --rise: 0px; /* stays clear of the buttons above it */
     width: 84px;
     height: 84px;
     left: auto;
@@ -126,6 +133,7 @@
   }
 
   .d2 {
+    --rise: 0px;
     width: 42px;
     height: 42px;
     left: auto;
